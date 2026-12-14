@@ -1,0 +1,1256 @@
+/* ==================== GUIDE & WEB LANDING OVERLAY ==================== */
+/* Opaque/translucent brutalist dark industrial slate */
+
+.guide-landing-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 35;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(10px, 2vw, 24px);
+  background: rgba(7, 10, 14, 0.88);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.guide-dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: clamp(10px, 2vw, 24px);
+  border: 0;
+  background: rgba(7, 10, 14, 0.88);
+  color: var(--text);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.guide-dialog-backdrop[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.guide-dialog-backdrop:modal {
+  overscroll-behavior: contain;
+}
+
+.guide-dialog-backdrop::backdrop {
+  background: transparent;
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.guide-panel {
+  width: min(1120px, 100%);
+  margin: auto;
+  background: #0c1016;
+  border: 2px solid var(--border-bright);
+  border-top: 4px solid var(--amber);
+  box-shadow: 7px 7px 0 #05080b;
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  max-height: min(92vh, 880px);
+  font: 500 12px/1.45 "IBM Plex Mono", monospace;
+  letter-spacing: 0.04em;
+  color: var(--text);
+}
+
+.guide-header {
+  display: grid;
+  gap: 14px;
+  padding: 18px 20px 14px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border-bright);
+}
+
+.guide-header-main {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.guide-brand {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  min-width: 0;
+  flex: 1 1 420px;
+}
+
+.guide-brand-mark {
+  width: 44px;
+  height: 48px;
+  color: var(--amber);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.guide-title-group {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.guide-kicker {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.guide-title {
+  margin: 0;
+  font: 700 clamp(20px, 2.4vw, 30px)/1.08 "Chakra Petch", sans-serif;
+  letter-spacing: 0.05em;
+  color: var(--text);
+}
+
+.guide-title span {
+  color: var(--amber);
+}
+
+.guide-subtitle {
+  margin: 0;
+  color: #c7d5dc;
+  font-size: 12px;
+  line-height: 1.45;
+  max-width: 64ch;
+}
+
+.guide-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.guide-cta-primary,
+.guide-cta-secondary {
+  padding: 12px 18px;
+  font-size: 13px;
+}
+
+.guide-close-btn {
+  min-height: 38px;
+  padding: 8px 14px;
+  border: 1px solid var(--border-bright);
+  background: var(--bg);
+  color: var(--text);
+  font: 700 12px/1 "Chakra Petch", sans-serif;
+  letter-spacing: 0.1em;
+  transition: border-color 120ms ease, color 120ms ease;
+}
+
+.guide-close-btn:hover {
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+
+.guide-stat-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.guide-stat-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  background: #0b0e11;
+  border: 1px solid var(--border-bright);
+  color: #d4e0e6;
+  font: 700 11px/1.1 "Chakra Petch", sans-serif;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.guide-stat-badge.is-amber {
+  border-color: var(--amber);
+  background: #231a08;
+  color: var(--amber);
+}
+
+.guide-stat-badge.is-cyan {
+  border-color: var(--cyan);
+  background: #0b242e;
+  color: var(--cyan);
+}
+
+/* Tab bar */
+.guide-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 8px 20px 0;
+  background: #0f151b;
+  border-bottom: 1px solid var(--border-bright);
+}
+
+.guide-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border: 1px solid transparent;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font: 700 12px/1.1 "Chakra Petch", sans-serif;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  transition: color 120ms ease, background-color 120ms ease, border-color 120ms ease;
+}
+
+.guide-tab:hover {
+  color: var(--text);
+  background: #141d24;
+}
+
+.guide-tab.is-active {
+  background: #0c1016;
+  border-color: var(--border-bright);
+  border-bottom-color: var(--amber);
+  color: var(--amber);
+}
+
+.guide-tab-num {
+  padding: 2px 5px;
+  background: #162028;
+  border: 1px solid var(--border);
+  font-size: 10px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.guide-tab.is-active .guide-tab-num {
+  background: var(--amber);
+  border-color: var(--amber);
+  color: #0b0e11;
+}
+
+/* Scrollable body */
+.guide-body {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: #55949a #10181e;
+  scrollbar-width: thin;
+  scrollbar-gutter: stable;
+  padding: 18px 20px;
+  background: #0c1016;
+}
+
+.guide-section-stack {
+  display: grid;
+  gap: 14px;
+}
+
+.guide-phase-flow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.guide-two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.guide-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 14px 16px;
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+
+.guide-card-accent-amber {
+  border-top: 3px solid var(--amber);
+}
+
+.guide-card-accent-cyan {
+  border-top: 3px solid var(--cyan);
+}
+
+.guide-card-accent-crimson {
+  border-top: 3px solid var(--crimson);
+}
+
+.guide-card-head {
+  display: grid;
+  gap: 6px;
+}
+
+.guide-card-head h2 {
+  margin: 0;
+  font: 700 15px/1.2 "Chakra Petch", sans-serif;
+  letter-spacing: 0.06em;
+  color: var(--text);
+}
+
+.guide-step-badge {
+  display: inline-block;
+  width: fit-content;
+  padding: 2px 7px;
+  background: #271e09;
+  border: 1px solid var(--amber);
+  color: var(--amber);
+  font: 700 10px/1.1 "Chakra Petch", sans-serif;
+  letter-spacing: 0.12em;
+}
+
+.guide-step-badge.is-cyan {
+  background: #0c2630;
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+
+.guide-step-badge.is-crimson {
+  background: #2a0d12;
+  border-color: var(--crimson);
+  color: #ff99a2;
+}
+
+.guide-card p {
+  margin: 0;
+  color: #c7d5dc;
+  line-height: 1.5;
+}
+
+.guide-card b {
+  color: var(--text);
+}
+
+.guide-card em {
+  color: var(--amber);
+  font-style: normal;
+  font-weight: 700;
+}
+
+.guide-card code,
+.guide-footer code,
+.guide-callout-balance code {
+  background: #0b0e11;
+  border: 1px solid var(--border-bright);
+  padding: 1px 5px;
+  color: var(--cyan);
+  font-size: 11px;
+}
+
+.tone-cyan {
+  color: var(--cyan);
+}
+
+.tone-amber {
+  color: var(--amber);
+}
+
+.guide-subhead {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 700 13px/1.2 "Chakra Petch", sans-serif;
+  letter-spacing: 0.1em;
+  color: var(--amber);
+  text-transform: uppercase;
+}
+
+.guide-subhead::after {
+  content: "";
+  flex: 1;
+  height: 5px;
+  background: repeating-linear-gradient(-55deg, var(--border-bright) 0 2px, transparent 2px 6px);
+}
+
+.guide-bullet-list {
+  margin: 0;
+  padding-left: 16px;
+  display: grid;
+  gap: 8px;
+  color: #c7d5dc;
+  line-height: 1.48;
+}
+
+.guide-bullet-list b {
+  color: var(--text);
+}
+
+.guide-line-compare {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.guide-line-box {
+  background: #0f151b;
+  border: 1px solid var(--border);
+  border-left-width: 4px;
+  padding: 10px 12px;
+  display: grid;
+  gap: 4px;
+}
+
+.guide-line-box.is-west {
+  border-left-color: var(--cyan);
+}
+
+.guide-line-box.is-east {
+  border-left-color: var(--amber);
+}
+
+.guide-line-tag {
+  font: 700 10px/1 "Chakra Petch", sans-serif;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+}
+
+.guide-line-box.is-west strong {
+  font: 700 13px/1.15 "Chakra Petch", sans-serif;
+  color: var(--cyan);
+}
+
+.guide-line-box.is-east strong {
+  font: 700 13px/1.15 "Chakra Petch", sans-serif;
+  color: var(--amber);
+}
+
+.guide-line-box p {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.guide-footnote {
+  font-size: 11px;
+  color: var(--muted);
+  padding-top: 8px;
+  border-top: 1px solid #1f2b35;
+}
+
+/* Winning & Time tab */
+.guide-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.guide-kpi {
+  background: var(--surface);
+  border: 1px solid var(--border-bright);
+  border-left: 3px solid var(--cyan);
+  padding: 12px 14px;
+  display: grid;
+  gap: 4px;
+}
+
+.guide-kpi span {
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 0.12em;
+}
+
+.guide-kpi strong {
+  font: 700 22px/1.1 "Chakra Petch", sans-serif;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.guide-kpi small {
+  font-size: 10px;
+  color: #9fb3bf;
+}
+
+.guide-callout-balance {
+  background: #1c1607;
+  border: 1px solid var(--amber);
+  border-left: 5px solid var(--amber);
+  padding: 12px 16px;
+  display: grid;
+  gap: 5px;
+}
+
+.guide-callout-label {
+  font: 700 11px/1 "Chakra Petch", sans-serif;
+  letter-spacing: 0.14em;
+  color: var(--amber);
+}
+
+.guide-callout-balance p {
+  margin: 0;
+  color: #e7eef2;
+  line-height: 1.48;
+}
+
+/* Operators tab */
+.guide-intro-line {
+  margin: 0;
+  padding: 10px 14px;
+  background: #10171e;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--cyan);
+  color: #c7d5dc;
+}
+
+.guide-intro-line b {
+  color: var(--text);
+}
+
+.guide-op-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.guide-op-card {
+  display: grid;
+  grid-template-columns: 6px minmax(0, 1fr);
+  background: var(--surface);
+  border: 1px solid var(--border-bright);
+}
+
+.guide-op-bar {
+  background: var(--op-accent, var(--amber));
+}
+
+.guide-op-content {
+  padding: 12px 14px;
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+
+.guide-op-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.guide-op-id {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.guide-op-name {
+  margin: 0;
+  font: 700 15px/1.1 "Chakra Petch", sans-serif;
+  letter-spacing: 0.06em;
+  color: var(--text);
+}
+
+.guide-op-role {
+  display: block;
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.guide-perk-tag {
+  padding: 3px 8px;
+  background: #0c242d;
+  border: 1px solid var(--cyan);
+  color: var(--cyan);
+  font: 700 10px/1.15 "Chakra Petch", sans-serif;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.guide-op-perk-title {
+  font: 700 12px/1.2 "Chakra Petch", sans-serif;
+  letter-spacing: 0.08em;
+  color: var(--amber);
+  text-transform: uppercase;
+}
+
+.guide-op-desc {
+  margin: 0;
+  font-size: 11px;
+  color: #d6e2e8;
+  line-height: 1.48;
+}
+
+.guide-op-tip {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 8px;
+  align-items: baseline;
+  padding-top: 7px;
+  border-top: 1px solid #212e38;
+}
+
+.guide-op-tip span {
+  padding: 1px 5px;
+  background: #0b0e11;
+  border: 1px solid var(--border-bright);
+  color: var(--amber);
+  font: 700 9px/1.2 "Chakra Petch", sans-serif;
+  letter-spacing: 0.1em;
+}
+
+.guide-op-tip p {
+  margin: 0;
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+/* Sabotage tab */
+.guide-sabotage-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.guide-sab-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--amber);
+  padding: 11px 13px;
+  display: grid;
+  gap: 6px;
+}
+
+.guide-sab-card.tone-crimson {
+  border-left-color: var(--crimson);
+}
+
+.guide-sab-card.tone-cyan {
+  border-left-color: var(--cyan);
+}
+
+.guide-sab-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.guide-sab-code {
+  padding: 2px 6px;
+  background: #0b0e11;
+  border: 1px solid var(--border-bright);
+  color: var(--amber);
+  font: 700 10px/1 "Chakra Petch", sans-serif;
+  letter-spacing: 0.1em;
+}
+
+.guide-sab-card.tone-crimson .guide-sab-code {
+  border-color: var(--crimson);
+  color: #ff8e98;
+}
+
+.guide-sab-head h3 {
+  margin: 0;
+  font: 700 13px/1.15 "Chakra Petch", sans-serif;
+  letter-spacing: 0.06em;
+  color: var(--text);
+}
+
+.guide-sab-station {
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+}
+
+.guide-sab-effect {
+  margin: 0;
+  font-size: 11px;
+  color: #cddae0;
+  line-height: 1.42;
+}
+
+.guide-sab-counter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  padding-top: 6px;
+  border-top: 1px solid #202d37;
+  font-size: 11px;
+}
+
+.guide-sab-counter span {
+  padding: 1px 6px;
+  background: #0c2630;
+  border: 1px solid var(--cyan);
+  color: var(--cyan);
+  font: 700 9px/1.2 "Chakra Petch", sans-serif;
+  letter-spacing: 0.1em;
+}
+
+.guide-sab-counter strong {
+  color: var(--text);
+  font-weight: 500;
+}
+
+/* Controls tab */
+.guide-keybind-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.guide-key-card {
+  display: grid;
+  grid-template-columns: minmax(104px, auto) minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  padding: 11px 13px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.guide-key-card.tone-amber {
+  border-left: 3px solid var(--amber);
+}
+
+.guide-key-card.tone-cyan {
+  border-left: 3px solid var(--cyan);
+}
+
+.guide-key-card.tone-crimson {
+  border-left: 3px solid var(--crimson);
+}
+
+.guide-key-caps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  justify-content: flex-start;
+}
+
+.guide-key-card.tone-amber kbd {
+  border-color: var(--amber);
+  color: var(--amber);
+}
+
+.guide-key-card.tone-cyan kbd {
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+
+.guide-key-card.tone-crimson kbd {
+  border-color: var(--crimson);
+  color: #ff8e98;
+}
+
+.guide-key-copy {
+  display: grid;
+  gap: 3px;
+}
+
+.guide-key-copy h3 {
+  margin: 0;
+  font: 700 13px/1.15 "Chakra Petch", sans-serif;
+  letter-spacing: 0.06em;
+  color: var(--text);
+}
+
+.guide-key-copy p {
+  margin: 0;
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+/* Footer */
+.guide-footer {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 20px;
+  background: var(--surface);
+  border-top: 1px solid var(--border-bright);
+}
+
+.guide-footer-note {
+  font-size: 11px;
+  color: var(--muted);
+  max-width: 58ch;
+  line-height: 1.45;
+}
+
+.guide-footer-note b {
+  color: var(--text);
+}
+
+.guide-footer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* ==================== LOBBY INTERACTIVE OPERATOR PICKER ==================== */
+
+.roster-pick-hint {
+  font-size: 10px;
+  color: var(--cyan);
+  letter-spacing: 0.08em;
+  padding: 5px 8px;
+  background: #0c1f28;
+  border: 1px solid #1e4b5b;
+  text-transform: uppercase;
+}
+
+.roster-pick-hint.is-locked {
+  color: var(--muted);
+  background: #10171d;
+  border-color: var(--border);
+}
+
+.roster-item {
+  display: block;
+}
+
+.roster-row.is-selectable {
+  width: 100%;
+  text-align: left;
+  opacity: 1;
+  background: #101820;
+  border-color: #2d404e;
+  cursor: pointer;
+  transition: border-color 120ms ease, background-color 120ms ease, transform 90ms ease;
+}
+
+.roster-row.is-selectable:hover {
+  border-color: var(--cyan);
+  background: #13222c;
+}
+
+.roster-row.is-selectable:active {
+  transform: translateY(1px);
+}
+
+.roster-row.is-local {
+  box-shadow: inset 0 0 0 1px var(--amber);
+}
+
+.roster-meta-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.roster-perk-tag {
+  display: inline-block;
+  padding: 1px 6px;
+  background: #0b1c24;
+  border: 1px solid #2b6678;
+  color: var(--cyan);
+  font: 700 9px/1.25 "Chakra Petch", sans-serif;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.roster-row.is-local .roster-perk-tag {
+  background: #271e09;
+  border-color: var(--amber);
+  color: var(--amber);
+}
+
+.select-slot-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 58px;
+  padding: 5px 10px;
+  background: #0d2b35;
+  border: 1px solid var(--cyan);
+  color: var(--cyan);
+  font: 700 11px/1 "Chakra Petch", sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.roster-row.is-selectable:hover .select-slot-pill {
+  background: var(--cyan);
+  color: #0b0e11;
+}
+
+/* Selected operator specialty card in Lobby left column */
+.lobby-perk-block {
+  display: grid;
+  gap: 10px;
+  border-left: 4px solid var(--op-accent, var(--amber));
+}
+
+.lobby-perk-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.lobby-perk-head .block-label {
+  margin-bottom: 0;
+}
+
+.lobby-perk-identity {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.lobby-perk-opname {
+  font: 700 16px/1.1 "Chakra Petch", sans-serif;
+  color: var(--text);
+  letter-spacing: 0.06em;
+}
+
+.lobby-perk-title {
+  font: 700 12px/1.2 "Chakra Petch", sans-serif;
+  color: var(--amber);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.lobby-perk-desc {
+  margin: 0;
+  font-size: 11px;
+  color: #d0dde3;
+  line-height: 1.48;
+}
+
+.lobby-guide-actions {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+.lobby-guide-btn {
+  border-color: var(--amber);
+  background: #231a08;
+  color: var(--amber);
+  font: 700 11px/1.15 "Chakra Petch", sans-serif;
+  letter-spacing: 0.09em;
+  padding: 9px 10px;
+}
+
+.lobby-guide-btn:hover {
+  background: var(--amber);
+  color: #0b0e11;
+}
+
+.lobby-all-ops-btn {
+  border-color: var(--cyan);
+  background: #0b222c;
+  color: var(--cyan);
+  font: 700 11px/1.15 "Chakra Petch", sans-serif;
+  letter-spacing: 0.09em;
+  padding: 9px 10px;
+}
+
+.lobby-all-ops-btn:hover {
+  background: var(--cyan);
+  color: #0b0e11;
+}
+
+/* ==================== SETTINGS MODAL GUIDE BUTTON ==================== */
+.settings-dialog .settings-guide-btn {
+  border-color: var(--cyan);
+  background: #0b222c;
+  color: var(--cyan);
+  font: 700 12px/1 "Chakra Petch", sans-serif;
+  letter-spacing: 0.08em;
+}
+
+.settings-dialog .settings-guide-btn:hover {
+  background: var(--cyan);
+  color: #0b0e11;
+}
+
+/* ==================== GAME HUD OPERATOR SPECIALTY LINE ==================== */
+.telemetry-operator-perk {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 6px 8px;
+  background: #111921;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--op-accent, var(--amber));
+  font-size: 10px;
+  line-height: 1.2;
+}
+
+.telemetry-op-dot {
+  width: 7px;
+  height: 7px;
+  background: var(--op-accent, var(--amber));
+  flex-shrink: 0;
+}
+
+.telemetry-op-id {
+  font: 700 11px/1 "Chakra Petch", sans-serif;
+  color: var(--text);
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+.telemetry-op-sep {
+  color: var(--muted);
+}
+
+.telemetry-op-tag {
+  font: 700 10px/1 "Chakra Petch", sans-serif;
+  color: var(--cyan);
+  letter-spacing: 0.07em;
+}
+
+/* ==================== RESPONSIVE BREAKPOINTS ==================== */
+@media (max-width: 920px) {
+  .guide-phase-flow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .guide-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .guide-op-grid,
+  .guide-sabotage-grid,
+  .guide-keybind-grid,
+  .guide-two-col {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 680px) {
+  .guide-panel {
+    max-height: none;
+  }
+
+  .guide-header,
+  .guide-body,
+  .guide-footer {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .guide-tabs {
+    padding: 6px 12px 0;
+  }
+
+  .guide-tab {
+    padding: 8px 10px;
+    font-size: 11px;
+  }
+
+  .guide-header-actions,
+  .guide-footer-actions {
+    width: 100%;
+  }
+
+  .guide-header-actions button,
+  .guide-footer-actions button {
+    flex: 1 1 180px;
+  }
+
+  .guide-line-compare,
+  .guide-kpi-grid,
+  .lobby-guide-actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .guide-key-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.name-saved {
+  margin-left: 10px;
+  color: var(--cyan);
+  font-size: 10px;
+  letter-spacing: .05em;
+}
+
+.preview-slots {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.preview-slots strong {
+  color: var(--cyan);
+  margin-right: 8px;
+}
+
+.preview-slots button {
+  padding: 5px 9px;
+  background: #10181e;
+  border: 1px solid var(--border-bright);
+  font-size: 11px;
+}
+
+.preview-slots button:hover { border-color: var(--cyan); }
+.preview-slots button[aria-pressed="true"] {
+  background: var(--cyan);
+  color: #07151a;
+  font-weight: 700;
+}
+
+.guide-more {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 3px 12px;
+  background: #092127;
+  color: var(--cyan);
+  border: 1px solid currentColor;
+  font-size: 10px;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+@media (max-width: 680px) {
+  .preview-slots strong { width: 100%; }
+  .preview-slots button { flex: 1 0 20%; }
+}
+
+.guide-panel .btn-primary:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+/* ==================== OPERATOR BUST PORTRAITS ==================== */
+.op-portrait-frame {
+  position: relative;
+  flex-shrink: 0;
+  overflow: hidden;
+  background: #0b1016;
+  border: 1px solid var(--op-accent, var(--border-bright));
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.55);
+}
+
+.op-portrait-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.op-portrait-lg {
+  width: 72px;
+  height: 72px;
+  border-width: 2px;
+}
+
+.op-portrait-row {
+  width: 38px;
+  height: 38px;
+}
+
+.op-portrait-card {
+  width: 68px;
+  height: 68px;
+  border-width: 2px;
+}
+
+.lobby-perk-hero {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+
+.lobby-perk-hero-copy {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+
+.roster-row {
+  grid-template-columns: 5px 38px auto 1fr auto;
+  gap: 8px;
+  padding: 5px 10px 5px 0;
+}
+
+.guide-op-name-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 3px;
+}
+
+.preview-slots .preview-slot-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px 3px 3px;
+}
+
+.op-portrait-mini {
+  display: block;
+  width: 22px;
+  height: 22px;
+  object-fit: cover;
+  object-position: center top;
+  background: #0b1016;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  flex-shrink: 0;
+}
+
+.telemetry-op-portrait {
+  display: block;
+  width: 22px;
+  height: 22px;
+  object-fit: cover;
+  object-position: center top;
+  background: #0b1016;
+  border: 1px solid var(--op-accent, var(--amber));
+  flex-shrink: 0;
+}
+
+@media (max-height: 780px) {
+  .op-portrait-row {
+    width: 34px;
+    height: 34px;
+  }
+  .roster-row {
+    grid-template-columns: 5px 34px auto 1fr auto;
+    padding: 4px 10px 4px 0;
+  }
+  .op-portrait-lg {
+    width: 64px;
+    height: 64px;
+  }
+  .lobby-perk-hero {
+    grid-template-columns: 64px minmax(0, 1fr);
+    gap: 10px;
+  }
+}
+
+.roster-status .host-pill {
+  background: var(--amber);
+  border-color: var(--amber);
+  color: #0b0e11;
+  font-weight: 700;
+  border-radius: 999px;
+  white-space: nowrap;
+}

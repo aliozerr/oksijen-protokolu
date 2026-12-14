@@ -1,0 +1,23 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Oksijen Protokolu - SON KIZAK",
+  "version": "0.0.1",
+  "identifier": "com.oksijenprotokolu.sonkizak",
+  "build": {
+    "frontendDist": "../client/dist",
+    "devUrl": "http://localhost:5173"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "Oksijen Protokolu - SON KIZAK",
+        "width": 1280,
+        "height": 720,
+        "minWidth": 960,
+        "minHeight": 600,
+        "resizable": true
+      }
+    ]
+  },
+  "bundle": { "active": true, "targets": "all" }
+}

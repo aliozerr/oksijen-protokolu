@@ -1,0 +1,184 @@
+.interact-prompt.is-done,
+.task-complete-toast {
+  --signal: #60ffd0;
+  border-color: var(--signal);
+  background: #081e1bf7;
+  box-shadow: 0 6px 22px #0009, inset 0 0 18px #33ffbd0f;
+}
+
+.interact-prompt.is-done .key-e,
+.task-complete-toast > span {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex: none;
+  color: #04231e;
+  background: var(--signal);
+  border: 0;
+  font: bold 22px/1 sans-serif;
+}
+
+.interact-prompt.is-done .interact-title,
+.interact-prompt.is-done .interact-pct,
+.interact-prompt.is-done .interact-status {
+  color: var(--signal);
+}
+
+.interact-prompt.is-done .interact-fill {
+  background: linear-gradient(90deg, #29e9aa, #77faff);
+  transition: none;
+}
+
+.interact-status {
+  display: inline-block;
+  margin-top: 5px;
+  font: 700 11px/1.2 "Chakra Petch", sans-serif;
+  letter-spacing: .09em;
+  color: var(--amber);
+}
+
+.interact-prompt.is-active .interact-status {
+  background: var(--cyan);
+  color: #07151a;
+  padding: 2px 6px;
+}
+
+.interact-prompt.is-active .interact-fill {
+  position: relative;
+  overflow: hidden;
+}
+
+.interact-prompt.is-active .interact-fill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 25%, #ffffffdf, transparent 75%);
+}
+
+.interact-prompt.is-disabled {
+  border-color: #65747c;
+  background: #0f151af5;
+}
+
+.interact-prompt.is-disabled .interact-title,
+.interact-prompt.is-disabled .key-e {
+  color: #b2c1c9;
+  border-color: #65747c;
+}
+
+.interact-prompt.is-disabled .key-e {
+  padding: 0 6px;
+  font-size: 11px;
+}
+
+.task-complete-toast {
+  justify-self: center;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 90vw;
+  padding: 9px 16px 9px 10px;
+  border: 1px solid var(--signal);
+  color: var(--signal);
+  font: 700 15px/1.2 "Chakra Petch", sans-serif;
+  letter-spacing: .04em;
+  pointer-events: none;
+}
+
+.task-complete-toast.tone-cyan { --signal: var(--cyan); }
+.task-complete-toast.tone-amber { --signal: var(--amber); }
+.task-complete-toast small {
+  display: block;
+  margin-top: 3px;
+  font-weight: 500;
+  color: #d4eeed;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .interact-prompt.is-active .interact-status { animation: work-blink .75s ease-in-out infinite alternate; }
+  .interact-prompt.is-active .interact-fill::after { animation: work-sweep 1.2s linear infinite; }
+  .task-complete-toast { animation: completion-enter .22s ease-out; }
+}
+
+@keyframes work-blink { to { opacity: .74; } }
+@keyframes work-sweep {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+@keyframes completion-enter {
+  from { opacity: 0; transform: translateY(-6px); }
+}
+
+.interact-prompt.is-nominal {
+  background: #111b22f5;
+  border-color: #576b78;
+}
+
+.interact-prompt.is-nominal .interact-title { color: #bdcbd4; }
+.interact-prompt.is-nominal .interact-hint { color: #96aab6; }
+.interact-prompt.is-hold:not(.is-active) .interact-fill { transition: none; }
+.interact-prompt.is-hold.is-active .interact-fill { transition: width 45ms linear; }
+
+.fps-reticle {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #efffffe0;
+  box-shadow: 0 0 2px 1px #0009;
+  pointer-events: none;
+}
+
+.fps-reticle.is-working {
+  background: var(--cyan);
+  box-shadow: 0 0 6px var(--cyan);
+}
+
+.fps-reticle-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 40px;
+  height: 40px;
+  transform: translate(-50%, -50%) rotate(-90deg);
+  overflow: visible;
+  pointer-events: none;
+}
+
+.fps-reticle-track {
+  fill: none;
+  stroke: #0b0e11c4;
+  stroke-width: 3.4;
+}
+
+.fps-reticle-progress {
+  fill: none;
+  stroke: var(--cyan);
+  stroke-width: 2.4;
+  stroke-linecap: butt;
+  transition: stroke-dashoffset 60ms linear;
+}
+
+main:has(.settings-backdrop[open]) .fps-reticle { display: none; }
+.controls-legend .fps-hint small { letter-spacing: .04em; }
+
+.bottom-center-prompts {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.interact-prompt,
+.interact-prompt > * {
+  min-width: 0;
+}
+
+@media (max-width: 760px), (max-height: 560px) {
+  .touch-active .bottom-center-prompts { width: min(44vw, 370px); }
+}
+
+@media (max-width: 550px) {
+  .touch-active .bottom-center-prompts { width: 90vw; }
+}

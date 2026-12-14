@@ -1,0 +1,36 @@
+{
+  "players": { "min": 4, "ideal": 6, "max": 8 },
+  "match": {
+    "cycles": 3, "cycleSeconds": 165, "evacuationSeconds": 75,
+    "minSeconds": 480, "targetSeconds": 570, "maxSeconds": 720,
+    "winningSledsPerCycle": 1, "elimination": false, "podSeats": 8
+  },
+  "simulation": { "hz": 20, "inputTimeoutMs": 300, "connectTimeoutMs": 4000 },
+  "movement": { "radiusM": 0.36, "speedMps": 4.4, "separationStrength": 0.14 },
+  "oxygen": { "initialPercent": 100, "criticalFloorPercent": 1, "gaugeSegments": 5 },
+  "sabotage": {
+    "sledRecoil": { "warningSeconds": 3, "slideM": 2, "manualBrake": true },
+    "reactorCoolingBypass": { "seconds": 10 },
+    "pumpPressureDivert": { "seconds": 10 },
+    "cartSteeringUnlock": { "seconds": 8 },
+    "airlockPressureDelay": { "seconds": 6 },
+    "powerBusReroute": { "seconds": 10 },
+    "tankValveHiss": {
+      "behindSeconds": 1.5, "reachM": 1.2, "rearArcDegrees": 90,
+      "drainPercentPerSecond": 8, "tightenSeconds": 3, "maxSeconds": 12
+    },
+    "fusePull": { "emergencyLightFraction": 0.12, "radarPingSeconds": 30, "returnSeconds": 60 }
+  },
+  "visibility": { "flashlightDegrees": 110, "armoredGlassTransmitsLight": true },
+  "guardrails": {
+    "overrideSealsPerPlayerPerCycle": 1, "machineCooldownSeconds": 25,
+    "maxConcurrentFaults": 2, "maxRecoilPerRailPerCycle": 1,
+    "maxCriticalLockoutSeconds": 12, "sealCompletedOxygenBanks": true,
+    "evacuationImmunitySeconds": 20, "criticalItemReturnSeconds": 60
+  },
+  "hearing": {
+    "durationSeconds": 25, "operatorsRequired": 2, "maxPerMatch": 2,
+    "gapSeconds": 90, "dualApprovalSeconds": 75, "lineProtectionSeconds": 45,
+    "disabledDuringRace": true, "disabledDuringEvacuation": true
+  }
+}

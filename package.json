@@ -1,0 +1,19 @@
+{
+  "name": "oksijen-protokolu",
+  "version": "0.0.1",
+  "private": true,
+  "engines": { "node": ">=22" },
+  "workspaces": ["packages/shared", "apps/server", "apps/client"],
+  "scripts": {
+    "dev": "concurrently -k -n server,client \"npm run dev:server\" \"npm run dev:client\"",
+    "dev:server": "npm run dev -w apps/server",
+    "dev:client": "npm run dev -w apps/client",
+    "build": "npm run build --workspaces",
+    "typecheck": "npm run typecheck --workspaces",
+    "test": "npm test -w packages/shared && npm test -w apps/server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "typescript": "^5.7.3"
+  }
+}

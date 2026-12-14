@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: oksijen-protokolu
+    runtime: docker
+    plan: free
+    region: frankfurt
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SERVE_CLIENT
+        value: "true"
+      - key: CORS_ORIGIN
+        value: "*"
