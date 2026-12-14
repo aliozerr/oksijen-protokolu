@@ -304,7 +304,7 @@ export function GuideOverlay({
                 >
                   LOBİYE GİR &amp; OYNA
                 </button>
-                {ENABLE_BOT_ROOM && online ? (
+                {ENABLE_BOT_ROOM ? (
                   <button
                     type="button"
                     className="btn-primary btn-cyan guide-cta-secondary"
@@ -642,7 +642,7 @@ export function GuideOverlay({
         <div className="guide-footer-note">
           {isLanding ? (
             <span>
-              {online && ENABLE_BOT_ROOM
+              {ENABLE_BOT_ROOM
                 ? "Arkadaşlarınla oynamak için lobiye gir. Tek başına hemen denemek için Botlu Oda’yı seç."
                 : online
                   ? "Tek başına oynamak için lobiye girip OYUNU BAŞLAT diyebilirsin. Eksik yerleri botlar doldurur."
@@ -658,7 +658,7 @@ export function GuideOverlay({
         <div className="guide-footer-actions">
           {isLanding ? (
             <>
-              {ENABLE_BOT_ROOM && online ? (
+              {ENABLE_BOT_ROOM ? (
                 <button
                   type="button"
                   className="btn-primary btn-cyan"

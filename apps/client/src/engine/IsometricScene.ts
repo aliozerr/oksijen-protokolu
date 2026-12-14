@@ -871,11 +871,6 @@ export class IsometricScene {
 
   /** Create a private 1-human + 3-smart-bot room on the server (removable via ENABLE_BOT_ROOM). */
   public startBotRoom(slot?: number, autoStart = true): void {
-    if (this.link.status === "offline") {
-      if (typeof slot === "number") this.selectSlot(slot);
-      this.startOfflineDemo();
-      return;
-    }
     this.clear();
     this.updatePings(performance.now(), true);
     void this.link.connectBotRoom(slot, autoStart);

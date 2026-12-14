@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import { useState, type CSSProperties } from "react";
 import {
   balance,
   QUICK_PING_PRESETS,
@@ -177,6 +177,7 @@ export function GameHud({
   onConfirmHearing,
   hearingOutcomeToast,
 }: GameHudProps) {
+  const [pingMenuOpen, setPingMenuOpen] = useState(false);
   const oxygenPct = Math.max(0, Math.min(100, Math.round(match.oxygenLevel)));
   const oxygenTone = oxygenPct < 30 ? "critical" : oxygenPct < 60 ? "warn" : "nominal";
   const timerUrgent = match.phaseRemainingSeconds <= 20 && match.phase !== "preparation";
@@ -602,19 +603,52 @@ export function GameHud({
       )}
 
       <div className="mode-pills">
+        <button
+          type="button"
+          className="mobile-only-pill"
+          aria-pressed={priorityDocOpen}
+          disabled={!hasPriorityDoc}
+          onClick={onTogglePriorityDoc}
+        >
+          HEDEF
+        </button>
+        <button
+          type="button"
+          className="mobile-only-pill"
+          aria-pressed={sensorLogOpen}
+          onClick={onToggleSensorLog}
+        >
+          KAYIT{effectiveSensorCount > 0 ? ` ${effectiveSensorCount}` : ""}
+        </button>
+        <button
+          type="button"
+          className="mobile-only-pill"
+          aria-expanded={pingMenuOpen}
+          aria-pressed={pingMenuOpen}
+          disabled={settingsOpen || priorityDocOpen || sensorLogOpen || match.phase === "hearing"}
+          onClick={() => setPingMenuOpen(v => !v)}
+        >
+          PİNG
+        </button>
         <button aria-pressed={firstPerson} onClick={onToggleCamera}
           title="Kamerayı değiştir">
-          [C] {firstPerson ? "BİRİNCİ ŞAHIS" : "ÜSTTEN"}
+          <span className="desktop-kbd">[C] </span>{firstPerson ? "BİRİNCİ ŞAHIS" : "ÜSTTEN"}
         </button>
-        <button aria-pressed={touch} onClick={onToggleTouch}>DOKUNMATİK</button>
-        {onOpenSettings && <button type="button" onClick={onOpenSettings}>[ESC] AYARLAR</button>}
+        <button className="mode-touch-toggle" aria-pressed={touch} onClick={onToggleTouch}>DOKUNMATİK</button>
+        {onOpenSettings && (
+          <button type="button" onClick={onOpenSettings} aria-label="Ayarlar">
+            <span className="desktop-kbd">[ESC] </span>
+            <span className="settings-label-full">AYARLAR</span>
+            <span className="settings-label-icon" aria-hidden="true">⚙</span>
+          </button>
+        )}
       </div>
-      <div className="quick-ping-bar" role="group" aria-label="Hızlı mesaj">
+      <div className={`quick-ping-bar ${pingMenuOpen ? "is-mobile-open" : ""}`} role="group" aria-label="Hızlı mesaj">
         {QUICK_PING_PRESETS.map(({ kind, key, message, tone }) => (
           <button type="button" key={kind} data-tone={tone} title={message}
-            aria-keyshortcuts={key} onClick={() => onQuickPing(kind)}
+            aria-keyshortcuts={key} onClick={() => { onQuickPing(kind); setPingMenuOpen(false); }}
             disabled={settingsOpen || priorityDocOpen || sensorLogOpen || match.phase === "hearing"}>
-            <span>[{key}]</span> {pingLabels[kind]}
+            <span className="ping-key">[{key}]</span> {pingLabels[kind]}
           </button>
         ))}
       </div>

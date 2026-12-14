@@ -64,11 +64,11 @@ export function TouchControls({ input, canConfirm, hasDoc }: Props) {
         <span ref={knob} />
       </div>
       <div className="touch-actions">
-        {canConfirm && <button className="touch-confirm" onClick={() => input.action("confirmHearing")}>ONAYLA [G]</button>}
-        <button disabled={!hasDoc} onClick={() => input.action("toggleDoc")}>HEDEF [B]</button>
-        <button onClick={() => input.action("toggleSensor")}>KAYITLAR [L]</button>
-        <button className="touch-repair" {...hold("interact")}>TAMİR/İT [E]</button>
-        <button className="touch-sabotage" {...hold("sabotage")}>SABOTAJ [F]</button>
+        {canConfirm && <button className="touch-confirm" onClick={() => input.action("confirmHearing")}>ONAYLA<span className="touch-kbd"> [G]</span></button>}
+        <button className="touch-doc" disabled={!hasDoc} onClick={() => input.action("toggleDoc")}>HEDEF<span className="touch-kbd"> [B]</span></button>
+        <button className="touch-sensor" onClick={() => input.action("toggleSensor")}>KAYITLAR<span className="touch-kbd"> [L]</span></button>
+        <button className="touch-repair" {...hold("interact")}>TAMİR / İT<span className="touch-kbd"> [E]</span></button>
+        <button className="touch-sabotage" {...hold("sabotage")}>SABOTAJ<span className="touch-kbd"> [F]</span></button>
       </div>
     </div>
   );

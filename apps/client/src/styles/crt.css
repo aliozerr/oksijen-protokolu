@@ -2823,3 +2823,444 @@ kbd {
     justify-self: center;
   }
 }
+
+.mobile-only-pill,
+.settings-label-icon {
+  display: none;
+}
+
+/* ==================== CLEAN UNOBSTRUCTED MOBILE HUD ==================== */
+@media (max-width: 1024px), (max-height: 560px) {
+  .mobile-only-pill,
+  .settings-label-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .desktop-kbd,
+  .settings-label-full,
+  .mode-touch-toggle,
+  .ping-key,
+  .touch-kbd,
+  .touch-actions .touch-doc,
+  .touch-actions .touch-sensor,
+  .controls-legend {
+    display: none;
+  }
+
+  .hud-layer {
+    display: block;
+    padding: 0;
+  }
+
+  /* Compact slim tactical strip anchored top-left so center 3D view stays wide open */
+  .hud-top-stack {
+    position: fixed;
+    top: max(6px, env(safe-area-inset-top));
+    left: max(8px, env(safe-area-inset-left));
+    right: max(8px, env(safe-area-inset-right));
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    pointer-events: none;
+  }
+
+  .hud-top {
+    width: auto;
+    max-width: min(395px, calc(100vw - 260px));
+    display: block;
+  }
+
+  .hud-brand-mini,
+  .hud-net-mini,
+  .strip-systems,
+  .cycle-pips {
+    display: none;
+  }
+
+  .tactical-strip {
+    width: 100%;
+    padding: 4px 8px;
+    gap: 3px;
+    background: #0b1116e0;
+    border-top-width: 2px;
+    box-shadow: 0 4px 12px #00000088;
+  }
+
+  .strip-row-primary {
+    grid-template-columns: auto auto minmax(90px, 1fr);
+    gap: 6px;
+    align-items: center;
+  }
+
+  .phase-badge {
+    padding: 2px 6px;
+    font-size: 10px;
+    letter-spacing: 0.05em;
+  }
+
+  .strip-timer {
+    padding: 2px 6px;
+    font-size: 13px;
+  }
+
+  .strip-oxygen {
+    gap: 2px;
+  }
+
+  .strip-o2-head {
+    font-size: 9px;
+  }
+
+  .strip-o2-head strong {
+    font-size: 11px;
+  }
+
+  .strip-o2-track {
+    height: 4px;
+  }
+
+  .strip-row-sleds {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding-top: 2px;
+    border-top: 1px solid #1c2830;
+  }
+
+  .sled-meter {
+    gap: 2px;
+  }
+
+  .sled-head {
+    font-size: 9px;
+    letter-spacing: 0.04em;
+  }
+
+  .sled-track {
+    height: 4px;
+  }
+
+  /* Compact utility toolbar anchored top-right (never in the middle!) */
+  .mode-pills {
+    position: fixed;
+    top: max(6px, env(safe-area-inset-top));
+    right: max(8px, env(safe-area-inset-right));
+    z-index: 12;
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 4px;
+    align-items: center;
+  }
+
+  .mode-pills button {
+    min-height: 30px;
+    padding: 0 7px;
+    font-size: 10px;
+    letter-spacing: 0.04em;
+    border-bottom-width: 2px;
+    background: #0c141be6;
+    white-space: nowrap;
+  }
+
+  /* Collapsible Quick Ping popover — hidden until user taps PİNG */
+  .quick-ping-bar {
+    display: none;
+    position: fixed;
+    top: calc(max(6px, env(safe-area-inset-top)) + 36px);
+    right: max(8px, env(safe-area-inset-right));
+    z-index: 13;
+    max-width: min(320px, calc(100vw - 16px));
+    padding: 6px;
+    background: #0b131af5;
+    border: 1px solid var(--border-bright);
+    box-shadow: 0 8px 20px #000000b8;
+    justify-content: flex-end;
+    gap: 5px;
+  }
+
+  .quick-ping-bar.is-mobile-open {
+    display: flex;
+  }
+
+  .quick-ping-bar button,
+  .touch-active .quick-ping-bar button {
+    min-height: 32px;
+    padding: 4px 8px;
+    font-size: 11px;
+  }
+
+  /* Compact incoming ping feed anchored below top-right pills */
+  .ping-feed {
+    position: fixed;
+    top: calc(max(6px, env(safe-area-inset-top)) + 38px);
+    right: max(8px, env(safe-area-inset-right));
+    width: min(230px, 44vw);
+    gap: 4px;
+  }
+
+  .ping-card:nth-child(n + 3) {
+    display: none;
+  }
+
+  .ping-card {
+    padding: 4px 6px;
+    font-size: 10px;
+    grid-template-columns: 18px 1fr auto;
+    gap: 2px 5px;
+  }
+
+  .ping-card img {
+    width: 18px;
+    height: 18px;
+  }
+
+  .ping-card span {
+    font-size: 9px;
+    padding: 1px 4px;
+  }
+
+  .ping-card small {
+    font-size: 9px;
+    line-height: 1.25;
+  }
+
+  /* Compact alerts & event banner pinned cleanly under top strip, never covering center */
+  .event-banner {
+    align-self: center;
+    padding: 4px 12px;
+  }
+
+  .event-banner strong {
+    font-size: 13px;
+  }
+
+  .event-banner span {
+    font-size: 10px;
+  }
+
+  .phase2-alert-stack,
+  .protocol-badge-bar,
+  .wrist-confirm-banner,
+  .task-complete-toast {
+    max-width: min(395px, calc(100vw - 260px));
+    width: auto;
+    align-self: flex-start;
+  }
+
+  .phase2-alert,
+  .protocol-badge,
+  .wrist-confirm-banner {
+    padding: 3px 8px;
+    font-size: 9px;
+  }
+
+  /* Slim 1-line personal O2 + room micro-pill beside joystick (no giant bottom card!) */
+  .hud-bottom {
+    display: block;
+    position: static;
+  }
+
+  .telemetry-card,
+  .touch-active .telemetry-card {
+    position: fixed;
+    bottom: max(10px, env(safe-area-inset-bottom));
+    left: max(10px, env(safe-area-inset-left));
+    min-width: 0;
+    width: auto;
+    max-width: 215px;
+    padding: 4px 8px;
+    gap: 6px;
+    display: flex;
+    align-items: center;
+    background: #0b1116de;
+    border-left-width: 3px;
+    box-shadow: 0 4px 12px #00000080;
+  }
+
+  .touch-active .telemetry-card {
+    left: calc(max(10px, env(safe-area-inset-left)) + 106px);
+  }
+
+  .telemetry-location,
+  .touch-active .telemetry-location {
+    display: flex;
+    align-items: center;
+    gap: 0;
+  }
+
+  .telemetry-location .loc-label,
+  .telemetry-location .coords,
+  .telemetry-op-id,
+  .telemetry-op-sep,
+  .telemetry-op-tag,
+  .personal-o2-head span,
+  .personal-o2 .o2-bars,
+  .hud-action-row {
+    display: none;
+  }
+
+  .telemetry-location .loc-room {
+    font-size: 11px;
+    white-space: nowrap;
+    max-width: 96px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .telemetry-operator-perk {
+    order: -1;
+    padding: 0;
+    border: none;
+    background: none;
+    gap: 0;
+  }
+
+  .telemetry-op-portrait {
+    width: 22px;
+    height: 22px;
+  }
+
+  .personal-o2 {
+    padding-left: 6px;
+    border-left: 1px solid #24323c;
+    gap: 0;
+  }
+
+  .personal-o2-head {
+    gap: 3px;
+  }
+
+  .personal-o2-head strong {
+    font-size: 12px;
+  }
+
+  .personal-o2-head strong::before {
+    content: "O2 ";
+    font-size: 9px;
+    color: var(--muted);
+  }
+
+  /* Compact ergonomic joystick & right-thumb action buttons */
+  .touch-stick {
+    left: max(10px, env(safe-area-inset-left));
+    bottom: max(10px, env(safe-area-inset-bottom));
+    width: 96px;
+    background: radial-gradient(circle, #223440a8 46%, #0b0e1199 47%);
+  }
+
+  .touch-actions {
+    right: max(10px, env(safe-area-inset-right));
+    bottom: max(10px, env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: row;
+    align-items: flex-end;
+    gap: 8px;
+  }
+
+  .touch-actions .touch-sabotage {
+    min-width: 78px;
+    min-height: 44px;
+    padding: 6px 10px;
+    font-size: 11px;
+    border-radius: 4px;
+    background: #1a0d12e8;
+    border-color: #c7414e;
+  }
+
+  .touch-actions .touch-repair {
+    min-width: 102px;
+    min-height: 52px;
+    padding: 8px 12px;
+    font-size: 12px;
+    border-radius: 4px;
+    background: #1d1609ee;
+    border-color: var(--amber);
+  }
+
+  .touch-actions .touch-confirm {
+    min-width: 76px;
+    min-height: 44px;
+    padding: 6px 10px;
+    font-size: 11px;
+    background: #0a202be8;
+    border-color: var(--cyan);
+  }
+
+  /* Slim bottom-center station interaction prompt (only appears near a machine!) */
+  .bottom-center-prompts {
+    position: fixed;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: calc(max(10px, env(safe-area-inset-bottom)) + 44px);
+    width: min(310px, calc(100vw - 240px));
+    max-width: calc(100vw - 20px);
+    z-index: 10;
+  }
+
+  .interact-prompt {
+    padding: 5px 8px;
+    gap: 4px;
+    background: #0b1218eb;
+  }
+
+  .interact-prompt .key-e,
+  .interact-prompt .interact-hint,
+  .interact-prompt .sabotage-row {
+    display: none;
+  }
+
+  .interact-title {
+    font-size: 11px;
+  }
+
+  .interact-status {
+    font-size: 9px;
+  }
+
+  .interact-pct {
+    font-size: 12px;
+  }
+
+  .boarded-banner {
+    position: fixed;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: calc(max(10px, env(safe-area-inset-bottom)) + 52px);
+    padding: 5px 14px;
+    font-size: 12px;
+  }
+}
+
+/* Portrait / very narrow phones: stack top utility bar neatly below slim status strip */
+@media (max-width: 660px) {
+  .hud-top {
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .mode-pills {
+    top: calc(max(6px, env(safe-area-inset-top)) + 60px);
+    right: max(8px, env(safe-area-inset-right));
+  }
+
+  .quick-ping-bar {
+    top: calc(max(6px, env(safe-area-inset-top)) + 94px);
+  }
+
+  .ping-feed {
+    top: calc(max(6px, env(safe-area-inset-top)) + 96px);
+    width: min(230px, 65vw);
+  }
+
+  .touch-active .telemetry-card {
+    left: max(10px, env(safe-area-inset-left));
+    bottom: calc(max(10px, env(safe-area-inset-bottom)) + 104px);
+  }
+
+  .bottom-center-prompts {
+    width: min(290px, calc(100vw - 24px));
+    bottom: calc(max(10px, env(safe-area-inset-bottom)) + 112px);
+  }
+}
