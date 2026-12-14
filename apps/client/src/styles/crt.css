@@ -3231,6 +3231,71 @@ kbd {
     padding: 5px 14px;
     font-size: 12px;
   }
+
+  /* Centered Priority Doc modal on mobile (matching SensorLogModal — no cramped side slit!) */
+  .doc-modal-wrap {
+    inset: 0;
+    right: 0;
+    bottom: 0;
+    width: auto;
+    max-height: none;
+    overflow: hidden;
+    background: #06090cd9;
+    display: grid;
+    place-items: center;
+    padding: max(10px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+    z-index: 35;
+  }
+
+  .wrist-crt-card {
+    width: min(560px, 100%);
+    max-height: calc(100dvh - 20px);
+    overflow-y: auto;
+    gap: 8px;
+    padding: 12px 14px;
+  }
+
+  .wrist-secret-banner {
+    padding: 4px 8px;
+    font-size: 9px;
+  }
+
+  .wrist-header {
+    padding-bottom: 6px;
+  }
+
+  .wrist-title {
+    font-size: 16px;
+  }
+
+  .wrist-footnote {
+    font-size: 10px;
+    line-height: 1.35;
+  }
+}
+
+@media (max-height: 500px) {
+  .wrist-cycles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .wrist-cycle-row {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+    gap: 4px;
+    padding: 8px 6px;
+  }
+
+  .wrist-cycle-num {
+    justify-content: center;
+    font-size: 10px;
+  }
+
+  .wrist-side-badge {
+    font-size: 13px;
+  }
 }
 
 /* Portrait / very narrow phones: stack top utility bar neatly below slim status strip */

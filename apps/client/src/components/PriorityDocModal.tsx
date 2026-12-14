@@ -31,7 +31,15 @@ export function PriorityDocModal({
   ];
 
   return (
-    <div className="doc-modal-wrap" role="dialog" aria-modal="false" aria-label="Gizli hedefin">
+    <div
+      className="doc-modal-wrap"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Gizli hedefin"
+      onClick={event => {
+        if (event.target === event.currentTarget) onClose();
+      }}
+    >
       <div className="wrist-crt-card">
         <div className="wrist-secret-banner">
           <span className="led-dot" aria-hidden="true" />
@@ -93,7 +101,7 @@ export function PriorityDocModal({
 
         <div className="wrist-footer">
           <button type="button" className="btn-secondary" onClick={onClose}>
-            [B] / [ESC] KAPAT
+            <span className="desktop-kbd">[B] / [ESC] </span>KAPAT
           </button>
         </div>
       </div>
